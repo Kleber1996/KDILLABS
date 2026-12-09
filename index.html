@@ -3,83 +3,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KDIL LABS - Páginas Web Profesionales</title>
+<title>KDIL LABS - Páginas Web Profesionales | Quito</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+html{scroll-behavior:smooth}
 body{background:#050505;color:#fff;overflow-x:hidden}
+/* FONDO TECH CON NEGRO TRANSPARENTE */
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;opacity:.25;z-index:-2}
+body::after{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(0,0,0,.88),rgba(5,0,20,.92),rgba(0,0,0,.95));z-index:-1}
 .neon{color:#00ff88;text-shadow:0 0 20px #00ff88,0 0 40px #00ff88}
-.neon2{color:#a100ff;text-shadow:0 0 20px #a100ff}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 5%}
-.logo{font-size:28px;font-weight:900;letter-spacing:2px}
-.logo span{color:#00ff88}
-nav a{color:#fff;text-decoration:none;margin-left:20px;font-weight:600}
-.hero{text-align:center;padding:90px 20px;background:radial-gradient(circle at 50% 0%,#1a0033 0%,#050505 60%)}
-.hero h1{font-size:58px;line-height:1.1}
-.hero p{margin:20px auto;max-width:600px;color:#ccc;font-size:18px}
-.btn{display:inline-block;padding:15px 30px;border-radius:50px;font-weight:800;text-decoration:none;margin:10px}
+.neon2{color:#c084fc;text-shadow:0 0 20px #a100ff}
+header{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:15px 5%;background:rgba(0,0,0,.75);backdrop-filter:blur(12px);border-bottom:1px solid #222}
+.logo{font-size:26px;font-weight:900;letter-spacing:2px}
+.logo span{color:#00ff88;text-shadow:0 0 15px #00ff88}
+nav a{color:#fff;text-decoration:none;margin-left:20px;font-weight:600;font-size:15px}
+nav a:hover{color:#00ff88}
+/* HERO */
+.hero{text-align:center;padding:80px 20px 50px;background:radial-gradient(circle at 50% 0%,rgba(161,0,255,.35) 0%,transparent 55%),url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2000&auto=format&fit=crop') center/cover}
+.hero-badge{display:inline-block;background:rgba(0,255,136,.12);border:1px solid #00ff88;color:#00ff88;padding:8px 18px;border-radius:50px;font-weight:700;font-size:13px;letter-spacing:1px;animation:pulse 2s infinite}
+.hero h1{font-size:58px;line-height:1.05;margin:20px 0}
+.hero p{margin:0 auto 25px;max-width:650px;color:#ddd;font-size:18px;line-height:1.5}
+.btn{display:inline-block;padding:15px 30px;border-radius:50px;font-weight:800;text-decoration:none;margin:8px;border:none;cursor:pointer;font-size:16px;transition:.3s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
 .btn-green{background:#00ff88;color:#000;box-shadow:0 0 25px #00ff88}
 .btn-purple{background:transparent;border:2px solid #a100ff;color:#fff;box-shadow:0 0 20px #a100ff}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;padding:50px 5%}
-.card{background:#111;border:1px solid #222;border-radius:20px;padding:30px;text-align:center}
-.card:hover{border-color:#00ff88;transform:translateY(-5px);transition:.3s}
+/* STATS */
+.stats{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:35px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(10px);padding:18px 25px;border-radius:16px;min-width:140px}
+.stat b{font-size:28px;color:#00ff88;display:block}
+.stat span{font-size:13px;color:#ccc}
+/* SECCIONES */
+.section{padding:55px 5%;text-align:center}
+.section h2{font-size:36px;margin-bottom:8px}
+.section .sub{color:#aaa;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:1100px;margin:0 auto}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);border-radius:20px;padding:30px;text-align:center;transition:.3s;position:relative;overflow:hidden}
+.card:hover{border-color:#00ff88;transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,255,136,.2)}
 .card h3{margin:15px 0;color:#00ff88}
-.card p{color:#bbb}
-.price{font-size:32px;font-weight:900;margin:10px 0}
-.section{padding:40px 5%;text-align:center}
-.section h2{font-size:36px;margin-bottom:10px}
-.contact{background:#0a0a0a;padding:50px 20px;text-align:center;border-top:1px solid #222}
-input,textarea{width:100%;max-width:500px;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #333;background:#111;color:#fff}
-footer{padding:20px;text-align:center;color:#777}
-@media(max-width:600px){.hero h1{font-size:38px}nav{display:none}}
+.card p{color:#bbb;line-height:1.5;font-size:15px}
+/* ICONOS CON MOVIMIENTO */
+.icono{font-size:52px;display:inline-block;animation:flotar 3s ease-in-out infinite}
+.icono2{animation:flotar 3s ease-in-out infinite,brillo 2s infinite}
+.icono3{animation:girar 6s linear infinite}
+@keyframes flotar{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes brillo{0%,100%{filter:drop-shadow(0 0 5px #00ff88)}50%{filter:drop-shadow(0 0 20px #00ff88)}}
+@keyframes girar{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,255,136,.4)}50%{box-shadow:0 0 0 8px rgba(0,255,136,0)}}
+/* PROCESO */
+.paso-num{width:55px;height:55px;background:#00ff88;color:#000;font-weight:900;font-size:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;box-shadow:0 0 20px #00ff88;animation:flotar 2.5s infinite}
+/* TESTIMONIOS */
+.testi{font-style:italic;color:#ddd;line-height:1.6}
+.testi b{color:#fff;font-style:normal;display:block;margin-top:15px}
+/* PRECIOS */
+.price{font-size:36px;font-weight:900;margin:10px 0}
+.badge-pro{background:#00ff88;color:#000;font-size:12px;font-weight:900;padding:5px 12px;border-radius:20px;position:absolute;top:15px;right:15px}
+/* FORM */
+.contact{background:rgba(0,0,0,.65);padding:55px 20px;text-align:center;border-top:1px solid #222}
+input,textarea{width:100%;max-width:500px;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #333;background:rgba(255,255,255,.08);color:#fff;font-size:15px}
+input:focus,textarea:focus{outline:none;border-color:#00ff88;box-shadow:0 0 15px rgba(0,255,136,.4)}
+footer{padding:25px;text-align:center;color:#777;font-size:14px}
+/* WHATSAPP FLOTANTE */
+.wa-float{position:fixed;bottom:20px;right:20px;width:62px;height:62px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;text-decoration:none;z-index:999;box-shadow:0 0 25px #25D366;animation:flotar 2s infinite}
+.marquee{background:#00ff88;color:#000;font-weight:900;padding:10px;overflow:hidden;white-space:nowrap}
+.marquee span{display:inline-block;animation:mover 18s linear infinite}
+@keyframes mover{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+@media(max-width:600px){.hero h1{font-size:36px}nav{display:none}.stats{flex-direction:column;align-items:center}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="logo">KDIL<span>LABS</span></div>
-  <nav><a href="#servicios">Servicios</a><a href="#precios">Precios</a><a href="#contacto">Contacto</a></nav>
+  <nav><a href="#servicios">Servicios</a><a href="#proceso">Proceso</a><a href="#precios">Precios</a><a href="#opiniones">Opiniones</a><a href="#contacto">Contacto</a></nav>
 </header>
 
+<div class="marquee"><span>🔥 PÁGINAS WEB DESDE $49 &nbsp;•&nbsp; ENTREGA EN 3 DÍAS &nbsp;•&nbsp; DISEÑO NEÓN QUE VENDE &nbsp;•&nbsp; WHATSAPP +593 96 014 6807 &nbsp;•&nbsp; KDIL LABS - LA MARCA QUE MARCA &nbsp;•&nbsp;</span></div>
+
 <section class="hero">
-  <p>🚀 LA MARCA QUE MARCA</p>
+  <div class="hero-badge">🚀 DISPONIBLE AHORA - CUPOS DE ESTA SEMANA</div>
   <h1>CREAMOS PÁGINAS WEB<br><span class="neon">QUE VENDEN</span><br><span class="neon2">Y SE VEN BRUTALES</span></h1>
-  <p>Somos KDIL LABS. Diseño juvenil, colores neón, tecnología real y páginas que hacen que tu negocio se vea PRO y venda más.</p>
+  <p>Somos <b>KDIL LABS</b>. Tecnología real, diseño neón juvenil y páginas ultra rápidas que hacen que tu negocio se vea PRO y venda todos los días, incluso cuando duermes.</p>
   <a class="btn btn-green" href="https://wa.me/593960146807?text=Hola%20KDIL%20LABS%2C%20quiero%20cotizar%20mi%20p%C3%A1gina%20web" target="_blank">💬 COTIZAR POR WHATSAPP</a>
   <a class="btn btn-purple" href="#precios">VER PRECIOS 🔥</a>
+
+  <div class="stats">
+    <div class="stat"><b>+40</b><span>Páginas Entregadas</span></div>
+    <div class="stat"><b>3 Días</b><span>Entrega Promedio</span></div>
+    <div class="stat"><b>100%</b><span>Clientes Felices</span></div>
+    <div class="stat"><b>24/7</b><span>Tu Negocio Abierto</span></div>
+  </div>
 </section>
 
 <section class="section" id="servicios">
   <h2>¿Qué hacemos? <span class="neon">🔥</span></h2>
-  <p style="color:#aaa">Programación profesional, no plantillas aburridas</p>
+  <p class="sub">Programación profesional, no plantillas aburridas</p>
   <div class="cards">
-    <div class="card"><div style="font-size:40px">⚡</div><h3>Landing Page</h3><p>Página de una sola sección para vender un producto o servicio. Rápida, llamativa y con botón directo a WhatsApp.</p></div>
-    <div class="card"><div style="font-size:40px">💻</div><h3>Página para Negocios</h3><p>Para tu tienda, barbería, salón, restaurante. Con tu menú, fotos, ubicación y contacto.</p></div>
-    <div class="card"><div style="font-size:40px">🛒</div><h3>Tienda Virtual</h3><p>Vende por internet con carrito, catálogo y pago directo. Tu tienda abierta 24/7.</p></div>
+    <div class="card"><div class="icono icono2">⚡</div><h3>Landing Page</h3><p>Página de una sola sección para vender un producto o servicio. Rápida, llamativa y con botón directo a WhatsApp. Ideal para empezar ya.</p><p style="margin-top:12px;color:#00ff88;font-weight:700">Desde $49</p></div>
+    <div class="card"><div class="icono" style="animation-delay:.4s">💻</div><h3>Página para Negocios</h3><p>Para tu tienda, barbería, salón, restaurante. Con tu menú, fotos, ubicación en Google Maps, redes y contacto.</p><p style="margin-top:12px;color:#00ff88;font-weight:700">Desde $99</p></div>
+    <div class="card"><div class="icono icono2" style="animation-delay:.8s">🛒</div><h3>Tienda Virtual</h3><p>Vende por internet con carrito, catálogo y pedidos por WhatsApp. Tu tienda abierta 24/7 sin pagar local.</p><p style="margin-top:12px;color:#00ff88;font-weight:700">Desde $199</p></div>
+    <div class="card"><div class="icono icono3">🤖</div><h3>Bots de WhatsApp</h3><p>Bot que responde a tus clientes automáticamente, con menú, precios y horarios. Ahorra tu tiempo y no pierdes ventas.</p><p style="margin-top:12px;color:#00ff88;font-weight:700">Cotizar</p></div>
+  </div>
+</section>
+
+<section class="section" id="proceso" style="background:rgba(161,0,255,.08)">
+  <h2>Así trabajamos <span class="neon2">⚙️</span></h2>
+  <p class="sub">Simple, rápido y sin vueltas</p>
+  <div class="cards">
+    <div class="card"><div class="paso-num">1</div><h3>Nos escribes</h3><p>Nos cuentas qué negocio tienes y qué página quieres por WhatsApp. Te cotizamos en menos de 1 hora.</p></div>
+    <div class="card"><div class="paso-num" style="animation-delay:.4s">2</div><h3>Diseñamos</h3><p>Te mostramos el diseño en 24-48 horas. Lo cambiamos contigo hasta que te encante. Sin límites de cambios tontos.</p></div>
+    <div class="card"><div class="paso-num" style="animation-delay:.8s">3</div><h3>Publicamos 🚀</h3><p>Publicamos tu página en internet, con tu dominio, Google y botón de WhatsApp. Empiezas a recibir clientes.</p></div>
   </div>
 </section>
 
 <section class="section" id="precios">
   <h2>Precios <span class="neon2">💎</span></h2>
+  <p class="sub">Sin sorpresas. Pago único, tu página es tuya.</p>
   <div class="cards">
-    <div class="card"><h3>BÁSICO</h3><div class="price">$49</div><p>1 Página Landing<br>Diseño Neón / Juvenil<br>Botón WhatsApp<br>Entrega en 3 días</p><br><a class="btn btn-purple" href="https://wa.me/593960146807?text=Quiero%20el%20paquete%20BASICO%20de%20KDIL%20LABS">LO QUIERO</a></div>
-    <div class="card" style="border:2px solid #00ff88"><h3>🔥 PRO - EL MÁS PEDIDO</h3><div class="price">$99</div><p>Hasta 5 secciones<br>Diseño Personalizado<br>Formulario + WhatsApp<br>Google Maps + Redes</p><br><a class="btn btn-green" href="https://wa.me/593960146807?text=Quiero%20el%20paquete%20PRO%20de%20KDIL%20LABS">LO QUIERO</a></div>
-    <div class="card"><h3>TIENDA VIRTUAL</h3><div class="price">$199</div><p>Catálogo + Carrito<br>Pagos y Pedidos<br>Panel para cambiar precios<br>Entrega en 7 días</p><br><a class="btn btn-purple" href="https://wa.me/593960146807?text=Quiero%20una%20TIENDA%20VIRTUAL%20de%20KDIL%20LABS">LO QUIERO</a></div>
+    <div class="card"><h3>BÁSICO</h3><div class="price">$49</div><p>1 Página Landing<br>Diseño Neón / Juvenil<br>Botón WhatsApp<br>Entrega en 3 días<br>1 revisión gratis</p><br><a class="btn btn-purple" href="https://wa.me/593960146807?text=Quiero%20el%20paquete%20BASICO%20de%20KDIL%20LABS">LO QUIERO</a></div>
+    <div class="card" style="border:2px solid #00ff88"><span class="badge-pro">🔥 EL MÁS PEDIDO</span><h3>PRO</h3><div class="price">$99</div><p>Hasta 5 secciones<br>Diseño Personalizado<br>Formulario + WhatsApp<br>Google Maps + Redes<br>Optimizado para Google</p><br><a class="btn btn-green" href="https://wa.me/593960146807?text=Quiero%20el%20paquete%20PRO%20de%20KDIL%20LABS">LO QUIERO</a></div>
+    <div class="card"><h3>TIENDA VIRTUAL</h3><div class="price">$199</div><p>Catálogo + Carrito<br>Pedidos por WhatsApp<br>Panel para cambiar precios<br>Entrega en 7 días<br>Capacitación incluida</p><br><a class="btn btn-purple" href="https://wa.me/593960146807?text=Quiero%20una%20TIENDA%20VIRTUAL%20de%20KDIL%20LABS">LO QUIERO</a></div>
+  </div>
+</section>
+
+<section class="section" id="opiniones" style="background:rgba(0,255,136,.05)">
+  <h2>Lo que dicen nuestros clientes ⭐⭐⭐⭐⭐</h2>
+  <div class="cards">
+    <div class="card"><div class="icono" style="font-size:30px">⭐⭐⭐⭐⭐</div><p class="testi">"Mi barbería ahora se ve PRO, me llegan clientes solo por la página. KDIL LABS es otro nivel."</p><b>- Carlos M. - Barbería Quito 💈</b></div>
+    <div class="card"><div class="icono" style="font-size:30px;animation-delay:.5s">⭐⭐⭐⭐⭐</div><p class="testi">"En 3 días ya tenía mi página vendiendo. El botón de WhatsApp es lo mejor, me escriben todos los días."</p><b>- Daniela R. - Tienda de Ropa 👗</b></div>
+    <div class="card"><div class="icono" style="font-size:30px;animation-delay:1s">⭐⭐⭐⭐⭐</div><p class="testi">"Pensé que iba a ser caro y complicado, pero fue rápido y barato. 100% recomendados."</p><b>- Kevin A. - Restaurante 🍔</b></div>
   </div>
 </section>
 
 <section class="contact" id="contacto">
   <h2>Pide tu cotización 📩</h2>
   <p style="color:#aaa;margin:10px">Cuéntanos qué página quieres y te respondemos en menos de 1 hora.</p>
-  <form action="mailto:k.a.c.ch_1203@hotmail.com?subject=Cotización KDIL LABS" method="post" enctype="text/plain">
-    <input type="text" name="nombre" placeholder="Tu nombre" required><br>
-    <input type="text" name="negocio" placeholder="¿De qué es tu negocio?" required><br>
-    <textarea name="mensaje" rows="4" placeholder="¿Qué página quieres? Ej: Quiero una página para mi barbería..." required></textarea><br>
-    <button class="btn btn-green" type="submit">ENVIAR COTIZACIÓN POR CORREO</button>
+  <form id="formWhatsApp">
+    <input type="text" id="nombre" placeholder="Tu nombre" required><br>
+    <input type="text" id="negocio" placeholder="¿De qué es tu negocio?" required><br>
+    <textarea id="mensaje" rows="4" placeholder="¿Qué página quieres? Ej: Quiero una página para mi barbería..." required></textarea><br>
+    <button class="btn btn-green" type="submit">ENVIAR COTIZACIÓN POR WHATSAPP 💬</button>
   </form>
   <p style="margin-top:20px">O escríbenos directo:</p>
-  <p>📧 k.a.c.ch_1203@hotmail.com<br>💬 WhatsApp: +593 96 014 6807</p>
+  <p>📧 k.a.c.ch_1203@hotmail.com<br>💬 WhatsApp: +593 96 014 6807<br>📍 Quito, Ecuador</p>
 </section>
 
-<footer>© 2026 KDIL LABS - La marca que marca. Hecho en Quito, Ecuador.</footer>
+<footer>© 2026 KDIL LABS - La marca que marca. Hecho en Quito, Ecuador. | <a href="https://wa.me/593960146807" style="color:#00ff88">WhatsApp</a> • <a href="mailto:k.a.c.ch_1203@hotmail.com" style="color:#00ff88">Correo</a></footer>
+
+<a class="wa-float" href="https://wa.me/593960146807?text=Hola%20KDIL%20LABS%2C%20quiero%20cotizar" target="_blank">💬</a>
+
+<script>
+document.getElementById('formWhatsApp').addEventListener('submit', function(e){
+  e.preventDefault();
+  var nombre = document.getElementById('nombre').value;
+  var negocio = document.getElementById('negocio').value;
+  var mensaje = document.getElementById('mensaje').value;
+  var texto = "Hola KDIL LABS, quiero cotizar:%0A%0A*Nombre:* " + nombre + "%0A*Negocio:* " + negocio + "%0A*Mensaje:* " + mensaje;
+  window.open("https://wa.me/593960146807?text=" + texto, "_blank");
+});
+</script>
 </body>
 </html>
