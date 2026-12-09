@@ -119,7 +119,7 @@ footer{padding:25px;text-align:center;color:#777;font-size:14px}
   <div class="cards">
     <div class="card"><h3>BÁSICO</h3><div class="price">$49</div><p>1 Página Landing<br>Diseño Neón / Juvenil<br>Botón WhatsApp<br>Entrega en 3 días<br>1 revisión gratis</p><br><a class="btn btn-purple" href="https://wa.me/593960146807?text=Quiero%20el%20paquete%20BASICO%20de%20KDIL%20LABS">LO QUIERO</a></div>
     <div class="card" style="border:2px solid #00ff88"><span class="badge-pro">🔥 EL MÁS PEDIDO</span><h3>PRO</h3><div class="price">$99</div><p>Hasta 5 secciones<br>Diseño Personalizado<br>Formulario + WhatsApp<br>Google Maps + Redes<br>Optimizado para Google</p><br><a class="btn btn-green" href="https://wa.me/593960146807?text=Quiero%20el%20paquete%20PRO%20de%20KDIL%20LABS">LO QUIERO</a></div>
-    <div class="card"><h3>TIENDA VIRTUAL</h3><div class="price">$199</div><p>Catálogo + Carrito<br>Pedidos por WhatsApp<br>Formas de pago / Transferencia<br>Panel para cambiar precios<br>Entrega en 7 días<br>Capacitación incluida</p><p style="margin-top:12px;font-size:13px;color:#00ff88">💳 Banco Pichincha<br>Ahorros: 2201783179<br>KDIL LABS</p><br><a class="btn btn-purple" href="https://wa.me/593960146807?text=Quiero%20una%20TIENDA%20VIRTUAL%20de%20KDIL%20LABS">LO QUIERO</a></div>
+    <div class="card"><h3>TIENDA VIRTUAL</h3><div class="price">$199</div><p>Catálogo + Carrito<br>Pedidos por WhatsApp<br>Formas de pago / Transferencia<br>Panel para cambiar precios<br>Entrega en 7 días<br>Capacitación incluida</p><p style="margin-top:12px;font-size:13px;color:#00ff88">💳 Banco Pichincha<br>Ahorros: 2201783179<br>A nombre de: Kleber Contreras</p><br><a class="btn btn-purple" href="https://wa.me/593960146807?text=Quiero%20una%20TIENDA%20VIRTUAL%20de%20KDIL%20LABS">LO QUIERO</a></div>
   </div>
 </section>
 
@@ -142,7 +142,7 @@ footer{padding:25px;text-align:center;color:#777;font-size:14px}
     <button class="btn btn-green" type="submit">ENVIAR COTIZACIÓN POR WHATSAPP 💬</button>
   </form>
   <p style="margin-top:20px">O escríbenos directo:</p>
-  <p>📧 k.a.c.ch_1203@hotmail.com<br>💬 WhatsApp: +593 96 014 6807<br>📍 Quito, Ecuador<br><br>💳 <b>Pagos por Transferencia:</b><br>Banco Pichincha - Ahorros: 2201783179<br>KDIL LABS</p>
+  <p>📧 k.a.c.ch_1203@hotmail.com<br>💬 WhatsApp: +593 96 014 6807<br>📍 Quito, Ecuador<br><br>💳 <b>Pagos por Transferencia:</b><br>Banco Pichincha - Ahorros: 2201783179<br>A nombre de: Kleber Contreras</p>
 </section>
 
 <footer>© 2026 KDIL LABS - La marca que marca. Hecho en Quito, Ecuador. | <a href="https://wa.me/593960146807" style="color:#00ff88">WhatsApp</a> • <a href="mailto:k.a.c.ch_1203@hotmail.com" style="color:#00ff88">Correo</a></footer>
@@ -157,7 +157,7 @@ footer{padding:25px;text-align:center;color:#777;font-size:14px}
 #botMsgs{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
 .msgBot{background:#222;padding:10px 12px;border-radius:14px;align-self:flex-start;max-width:85%;font-size:14px;line-height:1.4}
 .msgUser{background:#00ff88;color:#000;padding:10px 12px;border-radius:14px;align-self:flex-end;max-width:85%;font-size:14px;font-weight:600}
-#botInputArea{display:flex;padding:10px;gap:8px;border-top:1px solid #333}
+#botInputArea{display:flex;padding:10px;gap:8px;border-top:1px solid #333;align-items:center}
 #botInput{flex:1;padding:11px;border-radius:20px;border:1px solid #333;background:#1a1a1a;color:#fff}
 #botSend{background:#00ff88;border:none;padding:11px 16px;border-radius:20px;font-weight:900;cursor:pointer}
 .optBtn{background:#1e293b;border:1px solid #00ff88;color:#fff;padding:8px 12px;border-radius:20px;cursor:pointer;font-size:13px;margin:3px}
@@ -167,7 +167,11 @@ footer{padding:25px;text-align:center;color:#777;font-size:14px}
 <div id="botBox">
   <div id="botHead"><span>🤖 BOT KDIL LABS - EN LÍNEA</span><span style="cursor:pointer" onclick="toggleBot()">✕</span></div>
   <div id="botMsgs"></div>
-  <div id="botInputArea"><input id="botInput" placeholder="Escribe aquí..." onkeypress="if(event.key==='Enter')sendBot()"><button id="botSend" onclick="sendBot()">➤</button></div>
+  <div id="botInputArea">
+    <label style="background:#222;border:1px solid #00ff88;color:#fff;padding:10px 12px;border-radius:20px;cursor:pointer;font-size:18px" title="Subir archivo Word o PDF">📎<input type="file" id="botFile" accept=".pdf,.doc,.docx,.jpg,.png,.jpeg" style="display:none" onchange="subirArchivo(this)"></label>
+    <input id="botInput" placeholder="Escribe aquí..." onkeypress="if(event.key==='Enter')sendBot()">
+    <button id="botSend" onclick="sendBot()">➤</button>
+  </div>
 </div>
 
 <script>
@@ -204,7 +208,7 @@ function procesar(txt){
   }
   if(datos.plan==='BASICO'){
     if(botStep===3){ datos.emprendimiento=txt; botStep=4; botSay('¿Qué producto o servicio vendes? Ej: Barbería, ropa, comida...'); }
-    else if(botStep===4){ datos.producto=txt; botStep=5; botSay('¿Cuál es tu WhatsApp? Para enviarte tu cotización'); }
+    else if(botStep===4){ datos.producto=txt; botStep=5; botSay('¿Cuál es tu WhatsApp? Para enviarte tu información'); }
     else if(botStep===5){ datos.whatsapp=txt; finalizar(); }
     return;
   }
@@ -219,7 +223,7 @@ function procesar(txt){
     if(botStep===3){ datos.emprendimiento=txt; botStep=4; botSay('¿Qué productos vendes y cuántos aprox? Ej: 20 productos de ropa'); }
     else if(botStep===4){ datos.catalogo=txt; botStep=5; botSay('¿Precios aproximados? Ej: $10 a $50'); }
     else if(botStep===5){ datos.precios=txt; botStep=6; botSay('¿Cuál es tu WhatsApp?'); }
-    else if(botStep===6){ datos.whatsapp=txt; botStep=7; botSay('¿Qué formas de pago quieres aceptar en tu tienda?<br><br>Ej: Transferencia, Efectivo, Tarjeta, Deuna<br><br>Escríbelas todas'); }
+    else if(botStep===6){ datos.whatsapp=txt; botStep=7; botSay('¿Qué formas de pago quieres aceptar en tu tienda?<br><br>Ej: Transferencia, Efectivo, Tarjeta, Deuna<br><br>Escríbelas todas<br><br>Si tienes un archivo Word o PDF con tu catálogo o precios, puedes subirlo con el clip 📎'); }
     else if(botStep===7){ datos.pagos=txt; finalizar(); }
     return;
   }
@@ -228,7 +232,7 @@ function elegirPlan(p){ userSay(p); datos.plan=p; botStep=3; if(p==='BASICO') bo
 function finalizar(){
   let precio = datos.plan==='BASICO' ? '$49' : datos.plan==='PRO' ? '$99' : '$199';
   let tiempo = datos.plan==='BASICO' ? '3 días' : datos.plan==='PRO' ? '5 días' : '7 días';
-  let resumen = '¡Listo '+datos.nombre+'! 🎉<br><br><b>Tu Cotización KDIL LABS:</b><br>Plan: '+datos.plan+'<br>Precio: '+precio+'<br>Entrega: '+tiempo+'<br><br>';
+  let resumen = '¡Listo '+datos.nombre+'! 🎉<br><br><b>Tu Información KDIL LABS:</b><br>Plan: '+datos.plan+'<br>Precio: '+precio+'<br>Entrega: '+tiempo+'<br><br>';
   if(datos.emprendimiento) resumen+='Emprendimiento: '+datos.emprendimiento+'<br>';
   if(datos.producto) resumen+='Producto: '+datos.producto+'<br>';
   if(datos.diseno) resumen+='Diseño: '+datos.diseno+'<br>';
@@ -238,13 +242,22 @@ function finalizar(){
   if(datos.precios) resumen+='Precios: '+datos.precios+'<br>';
   if(datos.whatsapp) resumen+='WhatsApp: '+datos.whatsapp+'<br>';
   if(datos.pagos) resumen+='Formas de pago que quiere: '+datos.pagos+'<br>';
-  resumen+='<br><b>Para pagar tu página:</b><br>💳 Transferencia Banco Pichincha<br>Cuenta Ahorros: 2201783179<br>A nombre de: KDIL LABS<br><br>También aceptamos Efectivo y Deuna<br>';
+  if(datos.archivo) resumen+='Archivo subido: '+datos.archivo+'<br>';
+  resumen+='<br><b>Para pagar tu página:</b><br>💳 Transferencia Banco Pichincha<br>Cuenta Ahorros: 2201783179<br>A nombre de: Kleber Contreras<br><br>También aceptamos Efectivo y Deuna<br>';
   resumen+='<br>¿Quieres enviar tu información a nuestro WhatsApp para que te contactemos?<br><button class="optBtn" onclick="enviarAWhatsApp()">✅ SÍ, ENVIAR MI INFORMACIÓN</button>';
   botSay(resumen);
+}
+function subirArchivo(input){
+  let file = input.files[0];
+  if(!file) return;
+  datos.archivo = file.name;
+  userSay('📎 Archivo subido: ' + file.name);
+  botSay('¡Perfecto! Recibí tu archivo <b>' + file.name + '</b> 📄<br><br>Cuando le des a ENVIAR MI INFORMACIÓN, te va a abrir mi WhatsApp. Ahí porfa vuelve a adjuntar ese mismo archivo para que me llegue completo. 🙏');
 }
 function enviarAWhatsApp(){
   let texto = "Hola KDIL LABS, soy "+datos.nombre+" quiero el plan "+datos.plan+"%0A%0A";
   for(let k in datos){ if(k!=='nombre'&&k!=='plan') texto += k+": "+datos[k]+"%0A"; }
+  texto += "IMPORTANTE: El cliente va a adjuntar el archivo en WhatsApp%0A";
   window.open("https://wa.me/593960146807?text="+texto, "_blank");
 }
 </script>
